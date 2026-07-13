@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIMA Portal - Climate and Risk Management Association</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-wrapper">
+            <div class="login-content">
+                <!-- Header with Green, Orange, Blue Colors -->
+                <div class="login-header" style="background: linear-gradient(135deg, #28a745 0%, #ffc107 50%, #007bff 100%);">
+                    <div class="logo-section">
+                        <i class="fas fa-leaf" style="font-size: 3em; color: white;"></i>
+                        <h1>CRIMA PORTAL</h1>
+                        <p>Climate and Risk Management Association</p>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <div class="login-form">
+                    <h2>Member Login</h2>
+                    
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Member ID</label>
+                            <input type="text" id="memberId" placeholder="e.g., CRIMA-0001 or CRIMA01" required>
+                            <small>Executive: CRIMA-0001 | Members: CRIMA01 (incremental)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="password-input">
+                                <input type="password" id="password" placeholder="Enter your password" required>
+                                <span class="toggle-password" onclick="togglePasswordVisibility()">
+                                    <i class="fas fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="rememberMe"> Remember me
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-login">LOGIN</button>
+                    </form>
+
+                    <div class="login-links">
+                        <a href="#" onclick="showForgotPassword(event)">Forgot Password?</a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>Call: 0976578620</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp: 0773278608</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>erickampamba96@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forgot Password Modal with 5-Digit Code -->
+        <div id="forgotPasswordModal" class="modal" style="display: none;">
+            <div class="modal-content forgot-password-modal">
+                <span class="close" onclick="closeForgotPassword()">&times;</span>
+                <h3>Password Recovery</h3>
+                <p>Enter your Member ID to receive a 5-digit code</p>
+                
+                <form id="forgotPasswordForm" onsubmit="sendRecoveryCode(event)">
+                    <div class="form-group">
+                        <label>Member ID</label>
+                        <input type="text" id="recoveryMemberId" placeholder="Enter your Member ID" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Recovery Code</button>
+                </form>
+
+                <div id="recoveryCodeSection" style="display: none; margin-top: 20px;">
+                    <div class="alert-info">Your 5-digit code has been sent</div>
+                    <div class="form-group">
+                        <label>5-Digit Recovery Code</label>
+                        <input type="text" id="recoveryCode" placeholder="XXXXX" maxlength="5" pattern="[0-9]{5}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password" required>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="resetPassword()">Reset Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden initially) -->
+    <div id="dashboardContainer" class="dashboard-container" style="display: none;">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-leaf"></i>
+                <span>CRIMA</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('dashboard')" class="nav-item active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="#" onclick="showSection('notifications')" class="nav-item"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#" onclick="showSection('chat')" class="nav-item"><i class="fas fa-comment"></i> Chat</a></li>
+                <li><a href="#" onclick="showSection('polls')" class="nav-item"><i class="fas fa-poll"></i> Polls</a></li>
+                <li><a href="#" onclick="showSection('events')" class="nav-item"><i class="fas fa-calendar"></i> Events</a></li>
+                <li><a href="#" onclick="showSection('documents')" class="nav-item"><i class="fas fa-file"></i> Documents</a></li>
+                <li><a href="#" onclick="showSection('media')" class="nav-item"><i class="fas fa-images"></i> Media Gallery</a></li>
+                <li><a href="#" onclick="showSection('meetings')" class="nav-item"><i class="fas fa-video"></i> Meetings</a></li>
+                <li><a href="#" onclick="showSection('suggestions')" class="nav-item"><i class="fas fa-lightbulb"></i> Suggestions Box</a></li>
+                <li><a href="#" onclick="showSection('disputes')" class="nav-item"><i class="fas fa-gavel"></i> Dispute Box</a></li>
+                <li><a href="#" onclick="showSection('weather')" class="nav-item"><i class="fas fa-cloud"></i> Weather</a></li>
+                <li><a href="#" onclick="showSection('knowledge')" class="nav-item"><i class="fas fa-book"></i> Knowledge Hub</a></li>
+                <li><a href="#" onclick="showSection('help')" class="nav-item"><i class="fas fa-question-circle"></i> Help Hub</a></li>
+                <li><a href="#" onclick="showSection('quiz')" class="nav-item"><i class="fas fa-graduation-cap"></i> Quiz Knowledge</a></li>
+                <li><a href="#" onclick="showSection('members')" class="nav-item"><i class="fas fa-users"></i> Members</a></li>
+                <li><a href="#" onclick="showSection('music')" class="nav-item"><i class="fas fa-music"></i> Music & Games</a></li>
+                <li><a href="#" onclick="showSection('forum')" class="nav-item"><i class="fas fa-comments"></i> Discussion Forum</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </nav>
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="user-profile">
+                    <img id="userAvatar" src="https://via.placeholder.com/40" alt="User">
+                    <div class="user-menu">
+                        <a href="#" onclick="showSection('settings')">Profile Settings</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, #28a745 0%, #ffc107 50%, #007bff 100%);">
+                    <div class="welcome-content">
+                        <h1>Welcome back, <span id="userName">Member</span>!</h1>
+                        <p>Climate and Risk Management Association Portal</p>
+                    </div>
+                </div>
+
+                <div class="vision-mission-section">
+                    <div class="vision-card">
+                        <h3>Our Vision</h3>
+                        <p>To be a leading organization in climate resilience and risk management, promoting sustainable development across communities.</p>
+                    </div>
+                    <div class="mission-card">
+                        <h3>Our Mission</h3>
+                        <p>To empower individuals and communities with knowledge and tools to mitigate climate risks and build sustainable futures.</p>
+                    </div>
+                </div>
+
+                <div class="core-values-section">
+                    <h3>Our 10 Core Values</h3>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <i class="fas fa-handshake"></i>
+                            <h4>Integrity</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-users"></i>
+                            <h4>Collaboration</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-globe"></i>
+                            <h4>Sustainability</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>Innovation</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Excellence</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-heart"></i>
+                            <h4>Compassion</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Accountability</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Education</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-leaf"></i>
+                            <h4>Environmental Care</h4>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-star"></i>
+                            <h4>Leadership</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <h4>Total Members</h4>
+                        <p id="totalMembers">0</p>
+                    </div>
+                    <div class="stats-card">
+                        <h4>Upcoming Events</h4>
+                        <p id="upcomingEvents">0</p>
+                    </div>
+                    <div class="stats-card">
+                        <h4>New Messages</h4>
+                        <p id="newMessages">0</p>
+                    </div>
+                    <div class="stats-card">
+                        <h4>Announcements</h4>
+                        <p id="announcements">0</p>
+                    </div>
+                </div>
+
+                <div class="upcoming-events-section">
+                    <h3>Upcoming Events</h3>
+                    <div id="upcomingEventsList" class="events-list">
+                        <!-- Events will be populated here -->
+                    </div>
+                </div>
+
+                <div class="announcements-section">
+                    <h3>Latest Announcements</h3>
+                    <div id="announcementsList" class="announcements-list">
+                        <!-- Announcements will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section id="notifications" class="content-section">
+                <h2>Notifications</h2>
+                <div id="notificationsList" class="notifications-list">
+                    <!-- Notifications will be populated here -->
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat" class="content-section">
+                <h2>Chat</h2>
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <div class="chat-search">
+                            <input type="text" placeholder="Search conversations...">
+                        </div>
+                        <div id="chatList" class="chat-list">
+                            <!-- Chat conversations will be populated here -->
+                        </div>
+                    </div>
+                    <div class="chat-main">
+                        <div id="chatMessages" class="chat-messages">
+                            <p>Select a conversation to start chatting</p>
+                        </div>
+                        <div class="chat-input">
+                            <textarea placeholder="Type your message..."></textarea>
+                            <button><i class="fas fa-paper-plane"></i> Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Polls Section -->
+            <section id="polls" class="content-section">
+                <h2>Polls</h2>
+                <div id="pollsList" class="polls-list">
+                    <!-- Polls will be populated here -->
+                </div>
+            </section>
+
+            <!-- Events Section -->
+            <section id="events" class="content-section">
+                <h2>Events Management</h2>
+                <div class="events-header">
+                    <button class="btn-primary" onclick="showEventCreation()" id="createEventBtn" style="display: none;">Create Event</button>
+                </div>
+                
+                <div class="events-calendar-section">
+                    <h3>CRIMA Calendar</h3>
+                    <div id="eventCalendar" class="calendar-view">
+                        <!-- Calendar will be populated here -->
+                    </div>
+                </div>
+
+                <div class="events-list-section">
+                    <h3>All Events</h3>
+                    <div id="eventsList" class="events-grid">
+                        <!-- Events will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Documents Section -->
+            <section id="documents" class="content-section">
+                <h2>Documents</h2>
+                <div class="documents-header">
+                    <button class="btn-primary" onclick="showDocumentUpload()" id="uploadDocBtn" style="display: none;">Upload Document</button>
+                </div>
+
+                <div id="constitutionSection" class="constitution-section" style="display: none;">
+                    <h3>Constitution</h3>
+                    <div id="constitutionViewer" class="constitution-viewer">
+                        <!-- Constitution content will be displayed here in scrollable format -->
+                    </div>
+                </div>
+
+                <div class="documents-list">
+                    <h3>Documents</h3>
+                    <div id="documentsList" class="docs-grid">
+                        <!-- Documents will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Media Gallery Section -->
+            <section id="media" class="content-section">
+                <h2>Media Gallery</h2>
+                <div class="media-header">
+                    <button class="btn-primary" onclick="showMediaUpload()" id="uploadMediaBtn" style="display: none;">Upload Media</button>
+                </div>
+                <div id="mediaGallery" class="media-gallery">
+                    <!-- Media will be populated here -->
+                </div>
+            </section>
+
+            <!-- Meetings Section -->
+            <section id="meetings" class="content-section">
+                <h2>Meetings</h2>
+                <div class="meetings-header">
+                    <button class="btn-primary" onclick="showMeetingSchedule()" id="scheduleMeetingBtn" style="display: none;">Schedule Meeting</button>
+                </div>
+                <div id="meetingsList" class="meetings-grid">
+                    <!-- Meetings will be populated here -->
+                </div>
+            </section>
+
+            <!-- Suggestions Box Section -->
+            <section id="suggestions" class="content-section">
+                <h2>Suggestions Box</h2>
+                <div class="suggestion-form">
+                    <textarea placeholder="Share your suggestions for improving CRIMA..."></textarea>
+                    <button class="btn-primary" onclick="submitSuggestion()">Submit Suggestion</button>
+                </div>
+                <div id="suggestionsList" class="suggestions-list">
+                    <!-- Suggestions will be populated here -->
+                </div>
+            </section>
+
+            <!-- Dispute Box Section -->
+            <section id="disputes" class="content-section">
+                <h2>Dispute Box</h2>
+                <div class="dispute-form">
+                    <textarea placeholder="Report a dispute or issue..."></textarea>
+                    <button class="btn-primary" onclick="submitDispute()">Submit Dispute</button>
+                </div>
+                <div id="disputesList" class="disputes-list">
+                    <!-- Disputes will be populated here -->
+                </div>
+            </section>
+
+            <!-- Weather Section -->
+            <section id="weather" class="content-section">
+                <h2>Weather & Climate Information</h2>
+                <div class="weather-container">
+                    <div id="weatherWidget" class="weather-widget">
+                        <!-- Real-time weather will be populated here -->
+                    </div>
+                    <div class="weather-parameters">
+                        <h3>Weather Parameters</h3>
+                        <div id="weatherParams" class="params-grid">
+                            <!-- Weather parameters will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Knowledge Hub Section -->
+            <section id="knowledge" class="content-section">
+                <h2>Knowledge Hub</h2>
+                <div id="knowledgeList" class="knowledge-grid">
+                    <!-- Knowledge resources will be populated here -->
+                </div>
+            </section>
+
+            <!-- Help Hub Section -->
+            <section id="help" class="content-section">
+                <h2>Help Hub</h2>
+                <div class="help-container">
+                    <div class="help-search">
+                        <input type="text" placeholder="Search help topics...">
+                    </div>
+                    <div id="helpTopics" class="help-topics">
+                        <!-- Help topics will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Knowledge Section -->
+            <section id="quiz" class="content-section">
+                <h2>Quiz Knowledge</h2>
+                <div id="quizList" class="quiz-grid">
+                    <!-- Quizzes will be populated here -->
+                </div>
+            </section>
+
+            <!-- Members Section -->
+            <section id="members" class="content-section">
+                <h2>Members Directory</h2>
+                <div class="members-filter">
+                    <input type="text" placeholder="Search members..." id="memberSearch">
+                    <select id="memberTypeFilter">
+                        <option value="">All Types</option>
+                        <option value="executive">Executive</option>
+                        <option value="ordinary">Ordinary</option>
+                        <option value="associate">Associate</option>
+                    </select>
+                </div>
+                <div id="membersList" class="members-grid">
+                    <!-- Members will be populated here -->
+                </div>
+            </section>
+
+            <!-- Music & Games Section -->
+            <section id="music" class="content-section">
+                <h2>Music & Games</h2>
+                <div class="music-categories">
+                    <button onclick="showMusicCategory('rnb')"><i class="fas fa-music"></i> R&B</button>
+                    <button onclick="showMusicCategory('hiphop')"><i class="fas fa-music"></i> Hip Hop</button>
+                    <button onclick="showMusicCategory('gospel')"><i class="fas fa-music"></i> Gospel</button>
+                    <button onclick="showMusicCategory('zambia')"><i class="fas fa-music"></i> Zambia Music</button>
+                    <button onclick="showMusicCategory('games')"><i class="fas fa-gamepad"></i> Games</button>
+                </div>
+                <div id="musicContent" class="music-grid">
+                    <!-- Music content will be populated here -->
+                </div>
+            </section>
+
+            <!-- Discussion Forum Section -->
+            <section id="forum" class="content-section">
+                <h2>Discussion Forum</h2>
+                <div class="forum-header">
+                    <button class="btn-primary" onclick="showNewThread()">Start New Thread</button>
+                </div>
+                <div id="forumThreads" class="forum-threads">
+                    <!-- Forum threads will be populated here -->
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <h2>Profile Settings</h2>
+                <div class="settings-container">
+                    <div class="settings-sidebar">
+                        <a href="#" onclick="showSettingsTab('profile')" class="settings-tab active">Profile</a>
+                        <a href="#" onclick="showSettingsTab('security')" class="settings-tab">Security</a>
+                        <a href="#" onclick="showSettingsTab('preferences')" class="settings-tab">Preferences</a>
+                    </div>
+                    <div class="settings-content">
+                        <div id="profileSettings" class="settings-tab-content active">
+                            <h3>Profile Information</h3>
+                            <form>
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="fullName" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Member ID</label>
+                                    <input type="text" id="settingsMemberId" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Member Type</label>
+                                    <input type="text" id="memberType" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="settingsEmail">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" id="settingsPhone">
+                                </div>
+                                <button type="button" class="btn-primary" onclick="updateProfile()">Update Profile</button>
+                            </form>
+                        </div>
+                        <div id="securitySettings" class="settings-tab-content">
+                            <h3>Security Settings</h3>
+                            <form>
+                                <div class="form-group">
+                                    <label>Current Password</label>
+                                    <input type="password" id="currentPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" id="newPass">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" id="confirmPass">
+                                </div>
+                                <button type="button" class="btn-primary" onclick="changePassword()">Change Password</button>
+                            </form>
+                        </div>
+                        <div id="preferencesSettings" class="settings-tab-content">
+                            <h3>Preferences</h3>
+                            <label>
+                                <input type="checkbox" id="emailNotifications" checked> Email Notifications
+                            </label>
+                            <label>
+                                <input type="checkbox" id="smsNotifications" checked> SMS Notifications
+                            </label>
+                            <label>
+                                <input type="checkbox" id="darkMode"> Dark Mode
+                            </label>
+                            <button class="btn-primary" onclick="savePreferences()">Save Preferences</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/weather.js"></script>
+</body>
+</html>
